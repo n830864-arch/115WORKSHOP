@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教學訓練計畫主持人工作坊 🚀</title>
+    <!-- 載入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 定義Inter字體 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        /* 自訂風格：紫色漸層背景、陰影、字體 */
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #4c1d95 0%, #a21caf 100%); /* 深紫到紫紅漸層 */
+        }
+        .card {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+        .input-style {
+            @apply w-full px-4 py-3 rounded-xl border border-purple-300 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500 transition duration-300 placeholder-gray-500 bg-white/90;
+        }
+        .glow-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px #f0abfc;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px #f0abfc, 0 0 40px #d946ef;
+            transform: translateY(-2px);
+        }
+        /* 載入中動畫 */
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #fff;
+            width: 1.5rem;
+            height: 1.5rem;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="card w-full max-w-4xl bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-10 my-8">
+
+        <!-- 標題區塊 -->
+        <header class="text-center mb-10">
+            <div class="text-6xl mb-4 animate-pulse">
+                🧠💡
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-900 mb-2 leading-tight">
+                教學訓練計畫主持人工作坊
+            </h1>
+            <p class="text-lg sm:text-xl text-fuchsia-600 font-semibold flex items-center justify-center">
+                ✨ 跨域交流，點亮教學新火花！ ✨
+            </p>
+        </header>
+
+        <!-- 活動資訊 -->
+        <section class="mb-10 p-6 sm:p-8 bg-purple-50 rounded-2xl border-l-4 border-fuchsia-500">
+            <h2 class="text-2xl sm:text-3xl font-bold text-purple-700 mb-4 flex items-center">
+                活動資訊 <span class="ml-3 text-3xl">🌟</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-lg">
+                <div class="flex items-center">
+                    <span class="text-3xl mr-3">📅</span>
+                    <p><strong>日期：</strong>2026/01/25</p>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-3xl mr-3">⏰</span>
+                    <p><strong>時間：</strong>9:00 ~ 16:00</p>
+                </div>
+                <div class="flex items-start md:col-span-1">
+                    <span class="text-3xl mr-3 mt-1">📍</span>
+                    <p>
+                        <strong>地點：</strong><br class="md:hidden">奇美醫院第五醫療大樓6樓563會議室
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 報名表單 -->
+        <section class="mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-purple-700 mb-6 flex items-center">
+                線上報名表 <span class="ml-3 text-3xl">📝</span>
+            </h2>
+            <form id="registrationForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 基礎資訊 -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                    <input type="text" id="name" name="name" placeholder="請輸入姓名" class="input-style" required>
+                </div>
+                <div>
+                    <label for="institution" class="block text-sm font-medium text-gray-700 mb-1">機構名</label>
+                    <input type="text" id="institution" name="institution" placeholder="請輸入機構名稱" class="input-style" required>
+                </div>
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700 mb-1">職稱</label>
+                    <input type="text" id="title" name="title" placeholder="請輸入職稱" class="input-style" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" class="input-style" required>
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">聯繫電話</label>
+                    <input type="tel" id="phone" name="phone" placeholder="09XX-XXXXXX" class="input-style" required>
+                </div>
+
+                <!-- 負責職類 (下拉式選單) -->
+                <div class="md:col-span-2">
+                    <label for="profession" class="block text-sm font-medium text-gray-700 mb-1">負責的職類 (請選擇)</label>
+                    <select id="profession" name="profession" class="input-style" required>
+                        <option value="" disabled selected>-- 請選擇負責的職類 --</option>
+                        <option value="藥事">藥事</option>
+                        <option value="醫事放射">醫事放射</option>
+                        <option value="醫事檢驗">醫事檢驗</option>
+                        <option value="護理">護理</option>
+                        <option value="營養">營養</option>
+                        <option value="呼吸治療">呼吸治療</option>
+                        <option value="聽力">聽力</option>
+                        <option value="物理治療">物理治療</option>
+                        <option value="職能治療">職能治療</option>
+                        <option value="臨床心理">臨床心理</option>
+                        <option value="語言治療">語言治療</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+
+                <!-- 擔任主持人 (選項二擇一) -->
+                <fieldset class="md:col-span-2 p-4 border rounded-xl border-purple-200 bg-purple-50">
+                    <legend class="text-sm font-medium text-purple-700 px-2">您目前是否擔任教學訓練計畫主持人?</legend>
+                    <div class="mt-2 flex flex-wrap gap-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="is_director" value="是" class="form-radio h-5 w-5 text-fuchsia-600" required>
+                            <span class="ml-2 text-gray-900">是 (Yes) ✅</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="is_director" value="否" class="form-radio h-5 w-5 text-fuchsia-600" required>
+                            <span class="ml-2 text-gray-900">否 (No) ❌</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- 參與方式 (選項二擇一) -->
+                <fieldset class="md:col-span-2 p-4 border rounded-xl border-purple-200 bg-purple-50">
+                    <legend class="text-sm font-medium text-purple-700 px-2">您預計以何種方式參與?</legend>
+                    <div class="mt-2 flex flex-wrap gap-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="participation_method" value="實體" class="form-radio h-5 w-5 text-fuchsia-600" required>
+                            <span class="ml-2 text-gray-900">實體 (In-person) 🧑‍🏫</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="participation_method" value="線上" class="form-radio h-5 w-5 text-fuchsia-600" required>
+                            <span class="ml-2 text-gray-900">線上 (Online) 💻</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- 提交按鈕 -->
+                <div class="md:col-span-2 text-center mt-6">
+                    <button type="submit" id="submitButton" class="glow-button w-full max-w-sm bg-fuchsia-600 text-white font-bold py-3 px-6 rounded-full hover:bg-fuchsia-700 transition duration-300 transform text-lg flex items-center justify-center mx-auto">
+                        送出報名表單 🚀
+                    </button>
+                </div>
+            </form>
+
+            <!-- 報名成功/失敗訊息區塊 (預設隱藏) -->
+            <div id="statusMessage" class="hidden md:col-span-2 text-center mt-8 p-6 rounded-xl">
+                <!-- 訊息內容會由 JavaScript 動態設定 -->
+            </div>
+        </section>
+
+        <!-- 聯絡資訊 -->
+        <section class="mt-10 pt-6 border-t border-purple-200 text-center">
+            <h3 class="text-xl font-bold text-purple-700 mb-3 flex items-center justify-center">
+                聯絡我們 <span class="ml-2 text-2xl">📞</span>
+            </h3>
+            <div class="text-gray-600 space-y-1">
+                <p><strong>主辦單位：</strong>奇美醫院教學部</p>
+                <p><strong>聯絡人：</strong>陳大頭</p>
+                <p>
+                    <strong>聯繫電話：</strong>
+                    <a href="tel:062812811,57112233" class="text-fuchsia-600 hover:text-fuchsia-800 transition duration-300">
+                        06-281-2811 分機 57112233
+                    </a>
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript 處理表單提交到 Apps Script -->
+    <script>
+        // Apps Script 網址 - 已更新為您提供的正確網址
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxzu9Y7v5t9dRZECaDHAuDkUEyBF58ItzyWHYnf5jiRuwTgko1FJAntPFgFmct-sl7rCw/exec';
+        
+        // 重試機制設定
+        const MAX_RETRIES = 3;
+        const RETRY_DELAY_MS = 1000; 
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        /**
+         * 嘗試進行 fetch，若失敗則使用指數退避機制重試。
+         */
+        async function fetchWithRetry(url, options, retries = MAX_RETRIES) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 0 && !navigator.onLine) {
+                         throw new Error('Network appears to be offline.');
+                    }
+                    return response;
+                } catch (error) {
+                    if (i < retries - 1) {
+                        console.warn(`Fetch attempt ${i + 1} failed: ${error.message}. Retrying in ${RETRY_DELAY_MS * Math.pow(2, i)}ms...`);
+                    }
+                    if (i === retries - 1) {
+                        throw error; // 最後一次嘗試失敗，拋出錯誤
+                    }
+                    await sleep(RETRY_DELAY_MS * Math.pow(2, i)); 
+                }
+            }
+        }
+
+        const form = document.getElementById('registrationForm');
+        const submitButton = document.getElementById('submitButton');
+        const statusMessageDiv = document.getElementById('statusMessage');
+
+        /**
+         * 顯示狀態訊息 (成功/失敗)
+         */
+        function displayStatusMessage(type, message) {
+            statusMessageDiv.classList.remove('hidden', 'bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+            statusMessageDiv.innerHTML = `<p class="text-xl font-bold text-${type === 'success' ? 'green' : 'red'}-700">${message}</p>`;
+            
+            if (type === 'success') {
+                statusMessageDiv.classList.add('bg-green-100', 'border-2', 'border-green-500');
+            } else {
+                statusMessageDiv.classList.add('bg-red-100', 'border-2', 'border-red-500');
+            }
+
+            statusMessageDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault(); 
+
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PLACEHOLDER')) {
+                displayStatusMessage('error', '🚨 系統錯誤：未設定有效的 Apps Script 網址。');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<div class="loading-spinner"></div> <span class="ml-2">傳送中...</span>';
+            statusMessageDiv.classList.add('hidden');
+
+            const formData = new FormData(form);
+            const urlEncodedData = new URLSearchParams(formData).toString();
+            
+            try {
+                const response = await fetchWithRetry(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: urlEncodedData
+                });
+
+                // 即使 response 成功，也要檢查 Apps Script 返回的內容
+                const resultText = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(resultText);
+                } catch (e) {
+                    // 如果 Apps Script 沒有回傳 JSON，可能是伺服器內部錯誤
+                    console.error('Apps Script Did Not Return JSON:', resultText);
+                    throw new Error('Apps Script Response Format Error: Did not return valid JSON.');
+                }
+                
+                if (result.status === 'success') {
+                    displayStatusMessage('success', '✅ 報名成功！感謝您的參與！🎉 資料已成功送出。');
+                    form.classList.add('hidden'); // 隱藏表單
+                } else {
+                    // 顯示 Apps Script 返回的自訂錯誤訊息
+                    displayStatusMessage('error', `❌ 報名失敗：${result.message || '未知錯誤'}。請檢查 Apps Script **執行記錄**。`);
+                }
+
+            } catch (error) {
+                console.error('Submission Error (Final):', error);
+                // 最終失敗時，給出明確的故障排除指引
+                displayStatusMessage('error', `❌ 資料傳送失敗 (Failed to fetch)。請檢查：
+                    1. 網路連線是否正常。
+                    2. Apps Script **執行記錄**是否有錯誤。
+                    3. Apps Script Web 應用程式是否已部署為「任何人」可存取。
+                錯誤詳情: ${error.message}`);
+            } finally {
+                if (!form.classList.contains('hidden')) {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = '送出報名表單 🚀';
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
